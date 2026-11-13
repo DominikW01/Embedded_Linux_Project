@@ -7,4 +7,6 @@ Project for the Embedded Linux class, E26.
 - [ ] Get materials
 
 # Setup
+Raspberry OS: user: raspberry, passwort: 1234
+
 Wifi: iPhone Dominik, Passwort: 987654321

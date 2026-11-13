@@ -18,9 +18,9 @@ Service is set up on raspberry: bike.service
 Should run/restart always when rebooted or when a failure happens.
 
 Change service file:
-'''
+```
 sudo nano /etc/systemd/system/bike.service
-'''
+```
 After making changes run the restart:
 '''
 sudo systemctl restart bike.service

@@ -5,3 +5,6 @@ Project for the Embedded Linux class, E26.
 
 - [ ] Setup Raspberry
 - [ ] Get materials
+
+# Setup
+Wifi: iPhone Dominik, Passwort: 987654321

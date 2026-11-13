@@ -13,7 +13,9 @@ Wifi: iPhone Dominik, Passwort: 987654321
 
 ip address of raspberry: 172.20.10.11
 
-Raspberry Pi account:
+### Raspberry Pi account:
 email: dom.wer@web.de
+
 passwort: passwortForRaspberry
+
 remote access: [https://connect.raspberrypi.com/devices]

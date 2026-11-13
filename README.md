@@ -1,13 +1,15 @@
 # Embedded_Linux_Project
 Project for the Embedded Linux class, E26.
 
+Main idea: Collect bike ride data without having to do anything (not even a button click).
+
 # Roadmap / ToDo-List
 
-- [ ] Setup Raspberry
+- [x] Setup Raspberry
 - [ ] Get materials
-- [ ] Run program autmatically -> setup routine (or however that is called?)
+- [x] Run program autmatically -> setup routine (or however that is called?)
 - [ ] Timer (to activate service)
-- [ ] Service (to launch python script)
+- [x] Service (to launch python script)
 - [ ] Read sensor IMU
 - [ ] Read sensor GNSS/GPS
 - [ ] Do some smart stuff with that (is bike moving?) -> python program

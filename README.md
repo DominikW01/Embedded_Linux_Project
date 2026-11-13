@@ -14,6 +14,24 @@ Project for the Embedded Linux class, E26.
 - [ ] Save to csv (one file per bike-trip)
 - [ ] Save GPS positions and overall data like "how long?", "how far?", "where?", "average speed?", ...
 
+Service is set up on raspberry: bike.service
+Should run/restart always when rebooted or when a failure happens.
+
+Change service file:
+'''
+sudo nano /etc/systemd/system/bike.service
+'''
+After making changes run the restart:
+'''
+sudo systemctl restart bike.service
+'''
+Setting it up the first time required those commands:
+'''
+sudo systemctl daemon-reload
+sudo systemctl enable bike.service
+sudo systemctl start bike.service
+'''
+
 # Setup
 Raspberry OS: user: raspberry, passwort: 1234
 

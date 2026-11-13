@@ -22,15 +22,15 @@ Change service file:
 sudo nano /etc/systemd/system/bike.service
 ```
 After making changes run the restart:
-'''
+```
 sudo systemctl restart bike.service
-'''
+```
 Setting it up the first time required those commands:
-'''
+```
 sudo systemctl daemon-reload
 sudo systemctl enable bike.service
 sudo systemctl start bike.service
-'''
+```
 
 # Setup
 Raspberry OS: user: raspberry, passwort: 1234

@@ -5,6 +5,12 @@ Project for the Embedded Linux class, E26.
 
 - [ ] Setup Raspberry
 - [ ] Get materials
+- [ ] Run program autmatically
+- [ ] Read sensor IMU
+- [ ] Read sensor GNSS/GPS
+- [ ] Do some smart stuff with that (is bike moving?)
+- [ ] Save to csv (one file per bike-trip)
+- [ ] Save GPS positions and overall data like "how long?", "how far?", "where?", "average speed?", ...
 
 # Setup
 Raspberry OS: user: raspberry, passwort: 1234

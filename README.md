@@ -47,3 +47,7 @@ email: dom.wer@web.de
 passwort: passwortForRaspberry
 
 remote access: [https://connect.raspberrypi.com/devices]
+
+# Resources
+### LC86L GNSS Module
+GPS HAT User Manual: [https://www.dragino.com/downloads/downloads/LoRa-GPS-HAT/LoRa_GPS_HAT_UserManual_v1.0.pdf]

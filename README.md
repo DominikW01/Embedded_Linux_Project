@@ -11,7 +11,7 @@ Main idea: Collect bike ride data without having to do anything (not even a butt
 - [ ] Timer (to activate service)
 - [x] Service (to launch python script)
 - [ ] Read sensor IMU
-- [ ] Read sensor GNSS/GPS
+- [x] Read sensor GNSS/GPS
 - [ ] Do some smart stuff with that (is bike moving?) -> python program
 - [ ] Save to csv (one file per bike-trip)
 - [ ] Save GPS positions and overall data like "how long?", "how far?", "where?", "average speed?", ...

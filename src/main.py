@@ -10,24 +10,44 @@ import imu
 # led1 = LED(17)
 # led2 = LED(27)
 
-try:
-    while True:
-        print(f"IMU reading: {imu.read_imu()}")
-        # led1.on()
-        # led2.off()
-        # sleep(1)
+import time
 
-        # led1.off()
-        # led2.on()
-        sleep(1)
+from detector import detect_riding, measure_shake
+from gps import open_gps, read_fix
+from trip import Trip, speed_kmh
 
-except KeyboardInterrupt:
-    print("Program stopped")
+START_CHECKS = 5
+STOP_TIME = 120
 
-finally:
-    # led1.off()
-    # led2.off()
+gps = open_gps()
+trip = None
+moving_checks = 0
+last_movement = 0
 
+while True:
+    moving = detect_riding(measure_shake())
+    moving_checks = moving_checks + 1 if moving else 0
+
+    if trip is None:
+        if moving_checks >= START_CHECKS:
+            msg = read_fix(gps)
+            if msg:
+                trip = Trip(msg)
+                trip.add(msg)
+                last_movement = time.monotonic()
+                print("Trip started")
+            else:
+                print("Moving, waiting for GPS fix...")
+    else:
+        msg = read_fix(gps)
+        speed = speed_kmh(msg) if msg else 0
+        if moving or speed > 3:
+            last_movement = time.monotonic()
+            if msg:
+                trip.add(msg)
+        elif time.monotonic() - last_movement > STOP_TIME:
+            print(trip.finish())
+            trip = None
 
 # Initialize everything
 # Periodically check IMU and figure out if the bike is moving (roughly every 10s-20s)

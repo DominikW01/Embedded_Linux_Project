@@ -1,0 +1,11 @@
+[Unit]
+Description=Bike tracker
+
+[Service]
+User=raspberry
+ExecStart=/home/raspberry/Documents/Embedded_Linux_Project/venv/bin/python -u /home/raspberry/Documents/Embedded_Linux_Project/src/main.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

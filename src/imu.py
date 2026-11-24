@@ -2,11 +2,13 @@ import time
 import board
 import adafruit_mpu6050
 
+adafruit_mpu6050._MPU6050_DEVICE_ID = 0x70
+
 i2c = board.I2C()  # uses SCL/SDA
 mpu = adafruit_mpu6050.MPU6050(i2c)
 
 
-def read_imu():i2cdetect -y 1
+def read_imu():
     '''Return the readings of the IMU: acceleration (m/s^2) and gyro (rad/s).'''
     return mpu.acceleration, mpu.gyro
 

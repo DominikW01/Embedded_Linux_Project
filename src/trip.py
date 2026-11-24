@@ -31,3 +31,10 @@ class Trip:
         if self.points:
             self.meters += distance(self.points[-1], msg)
         self.points.append(msg)
+    
+    def finish(self):
+        self.file.close()
+        if self.meters < MIN_DISTANCE:
+            self.path.unlink()
+            return f"Trip deleted, only {self.meters:.0f} m"
+        return f"Trip saved: {self.meters / 1000:.2f} km"

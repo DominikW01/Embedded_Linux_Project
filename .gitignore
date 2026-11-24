@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Recorded trips: real locations, keep them off GitHub
+data/trip-*

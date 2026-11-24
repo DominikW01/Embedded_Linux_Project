@@ -1,3 +1,7 @@
+# Run from the repo folder to generate fake logging data:
+#   SCENARIO=red_light PYTHONPATH=sim venv/bin/python src/main.py
+#   SCENARIO=bumps PYTHONPATH=sim venv/bin/python src/detector.py
+
 import os
 import sys
 import time

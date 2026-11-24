@@ -1,20 +1,10 @@
 # LED pins: 17 and 27
 
-# from gpiozero import LED
-from time import sleep
-import serial
-
-import imu
-
-# # Define LEDs
-# led1 = LED(17)
-# led2 = LED(27)
-
 import time
 
 from detector import detect_riding, measure_shake
-from gps import open_gps, read_fix
-from trip import Trip, speed_kmh
+from gps import open_gps, read_fix, speed_kmh
+from trip import Trip
 
 START_CHECKS = 5
 STOP_TIME = 120
@@ -27,27 +17,24 @@ last_movement = 0
 while True:
     moving = detect_riding(measure_shake())
     moving_checks = moving_checks + 1 if moving else 0
+    if trip is None and moving_checks < START_CHECKS:
+        continue
 
+    msg = read_fix(gps)
     if trip is None:
-        if moving_checks >= START_CHECKS:
-            msg = read_fix(gps)
-            if msg:
-                trip = Trip(msg)
-                trip.add(msg)
-                last_movement = time.monotonic()
-                print("Trip started")
-            else:
-                print("Moving, waiting for GPS fix...")
-    else:
-        msg = read_fix(gps)
-        speed = speed_kmh(msg) if msg else 0
-        if moving or speed > 3:
-            last_movement = time.monotonic()
-            if msg:
-                trip.add(msg)
-        elif time.monotonic() - last_movement > STOP_TIME:
-            print(trip.finish())
-            trip = None
+        if msg is None:
+            print("Moving, waiting for GPS fix...")
+            continue
+        trip = Trip(msg)
+        print("Trip started")
+
+    if moving or (msg and speed_kmh(msg) > 3):
+        last_movement = time.monotonic()
+        if msg:
+            trip.add(msg)
+    elif time.monotonic() - last_movement > STOP_TIME:
+        print(trip.finish())
+        trip = None
 
 # Initialize everything
 # Periodically check IMU and figure out if the bike is moving (roughly every 10s-20s)

@@ -3,13 +3,11 @@ import math
 import os
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parent.parent / "data"
-KNOTS_TO_KMH = 1.852
+from gps import speed_kmh
+
+DATA = Path(__file__).parent.parent / "data"
 METERS_PER_DEGREE = 111320
 MIN_DISTANCE = 100
-
-def speed_kmh(msg):
-    return (msg.spd_over_grnd or 0) * KNOTS_TO_KMH
 
 def distance(a, b):
     north = (b.latitude - a.latitude) * METERS_PER_DEGREE
@@ -34,7 +32,7 @@ class Trip:
         if self.points:
             self.meters += distance(self.points[-1], msg)
         self.points.append(msg)
-    
+
     def finish(self):
         self.file.close()
         if self.meters < MIN_DISTANCE:
@@ -42,7 +40,7 @@ class Trip:
             return f"Trip deleted, only {self.meters:.0f} m"
         summary = self.write_summary()
         return f"Trip saved: {summary['distance_km']} km in {summary['duration_min']} min"
-    
+
     def sibling(self, ending):
         return self.path.with_name(self.path.name.replace("_gps.csv", ending))
 

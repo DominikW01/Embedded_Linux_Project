@@ -16,6 +16,7 @@ def distance(a, b):
 
 class Trip:
     def __init__(self, msg):
+        DATA.mkdir(parents=True, exist_ok=True)
         self.path = DATA / f"trip-{msg.datetime:%Y_%m_%d-%H_%M}_gps.csv"
         self.file = open(self.path, "w", newline="")
         self.writer = csv.writer(self.file)

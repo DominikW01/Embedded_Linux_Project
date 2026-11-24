@@ -1,5 +1,3 @@
-# LED pins: 17 and 27
-
 import time
 
 from detector import detect_riding, measure_shake

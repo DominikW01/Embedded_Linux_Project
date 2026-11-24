@@ -5,18 +5,16 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 KNOTS_TO_KMH = 1.852
-EARTH_RADIUS = 6_371_000  # mean Earth radius in metres
-MIN_DISTANCE = 100  # trips shorter than this (metres) are deleted
+METERS_PER_DEGREE = 111320
+MIN_DISTANCE = 100
 
 def speed_kmh(msg):
     return (msg.spd_over_grnd or 0) * KNOTS_TO_KMH
 
 def distance(a, b):
-    lat1, lat2 = math.radians(a.latitude), math.radians(b.latitude)
-    dlat = lat2 - lat1
-    dlon = math.radians(b.longitude - a.longitude)
-    h = math.sin(dlat / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin(dlon / 2) ** 2
-    return 2 * EARTH_RADIUS * math.asin(math.sqrt(h))
+    north = (b.latitude - a.latitude) * METERS_PER_DEGREE
+    east = (b.longitude - a.longitude) * METERS_PER_DEGREE * math.cos(math.radians(a.latitude))
+    return math.hypot(north, east)
 
 class Trip:
     def __init__(self, msg):
@@ -26,7 +24,7 @@ class Trip:
         self.writer = csv.writer(self.file)
         self.writer.writerow(["time", "lat", "lon", "speed_kmh"])
         self.points = []
-        self.meters = 0.0
+        self.meters = 0
 
     def add(self, msg):
         row = [msg.datetime.isoformat(), msg.latitude, msg.longitude, round(speed_kmh(msg), 1)]

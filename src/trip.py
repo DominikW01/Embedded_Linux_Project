@@ -37,4 +37,26 @@ class Trip:
         if self.meters < MIN_DISTANCE:
             self.path.unlink()
             return f"Trip deleted, only {self.meters:.0f} m"
-        return f"Trip saved: {self.meters / 1000:.2f} km"
+        summary = self.write_summary()
+        return f"Trip saved: {summary['distance_km']} km in {summary['duration_min']} min"
+    
+    def sibling(self, ending):
+        return self.path.with_name(self.path.name.replace("_gps.csv", ending))
+
+    def write_summary(self):
+        start = self.points[0].datetime
+        end = self.points[-1].datetime
+        minutes = (end - start).total_seconds() / 60
+        km = self.meters / 1000
+        summary = {
+            "start": start.isoformat(),
+            "end": end.isoformat(),
+            "duration_min": round(minutes, 1),
+            "distance_km": round(km, 2),
+            "avg_speed_kmh": round(km / (minutes / 60), 1) if minutes else 0,
+        }
+        with open(self.sibling("_metadata.csv"), "w", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=summary)
+            writer.writeheader()
+            writer.writerow(summary)
+        return summary

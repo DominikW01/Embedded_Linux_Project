@@ -5,16 +5,15 @@ Main idea: Collect bike ride data without having to do anything (not even a butt
 
 # Roadmap / ToDo-List
 
-- [x] Setup Raspberry
-- [ ] Get materials
-- [x] Run program autmatically -> setup routine (or however that is called?)
-- [ ] Timer (to activate service)
-- [x] Service (to launch python script)
-- [ ] Read sensor IMU
-- [x] Read sensor GNSS/GPS
-- [ ] Do some smart stuff with that (is bike moving?) -> python program
-- [ ] Save to csv (one file per bike-trip)
-- [ ] Save GPS positions and overall data like "how long?", "how far?", "where?", "average speed?", ...
+- [ ] Solder shit together
+- [ ] Test on bike
+- [ ] Record data and video
+- [ ] Show GPS data on map
+
+- [ ] Make presentation
+- [ ] Write report
+
+- [ ] Optional: Add Strava interface
 
 Service is set up on raspberry: bike.service
 Should run/restart always when rebooted or when a failure happens.

@@ -1,28 +1,32 @@
 # LED pins: 17 and 27
 
-from gpiozero import LED
+# from gpiozero import LED
 from time import sleep
+import serial
 
-# Define LEDs
-led1 = LED(17)
-led2 = LED(27)
+import imu
+
+# # Define LEDs
+# led1 = LED(17)
+# led2 = LED(27)
 
 try:
     while True:
-        led1.on()
-        led2.off()
-        sleep(1)
+        print(f"IMU reading: {imu.read_imu()}")
+        # led1.on()
+        # led2.off()
+        # sleep(1)
 
-        led1.off()
-        led2.on()
+        # led1.off()
+        # led2.on()
         sleep(1)
 
 except KeyboardInterrupt:
     print("Program stopped")
 
 finally:
-    led1.off()
-    led2.off()
+    # led1.off()
+    # led2.off()
 
 
 # Initialize everything

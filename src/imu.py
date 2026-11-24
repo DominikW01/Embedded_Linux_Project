@@ -13,4 +13,4 @@ mpu = adafruit_mpu6050.MPU6050(i2c)
 
 def read_imu():
     '''Return the readings of the IMU.'''
-    return None
+    return f"accel = {mpu.acceleration}, gyro = {mpu.gyro}, temp = {mpu.temperature}"

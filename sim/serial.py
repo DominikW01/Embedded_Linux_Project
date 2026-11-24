@@ -13,13 +13,10 @@ def checksum(body):
     return f"{total:02X}"
 
 def degrees_minutes(degrees):
-    '''55.3687 -> "5522.1220", the way the GPS writes positions.'''
     whole = int(degrees)
     return f"{whole}{(degrees - whole) * 60:07.4f}"
 
 class Serial:
-    '''Fake GPS: every second one RMC sentence for where the bike is in the scenario.'''
-
     def __init__(self, *args, **kwargs):
         pass
 

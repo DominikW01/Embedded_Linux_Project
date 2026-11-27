@@ -2,6 +2,8 @@ import csv
 import sys
 from pathlib import Path
 
+# venv/bin/python src/gpx.py data/trip-*_gps.csv for existing
+
 HEADER = (
     '<?xml version="1.0" encoding="UTF-8"?>\n'
     '<gpx version="1.1" creator="bike-tracker" xmlns="http://www.topografix.com/GPX/1/1">\n'

@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 
 from gps import speed_kmh
+from gpx import csv_to_gpx
 
 DATA = Path(__file__).parent.parent / "data"
 METERS_PER_DEGREE = 111320
@@ -39,6 +40,7 @@ class Trip:
             self.path.unlink()
             return f"Trip deleted, only {self.meters:.0f} m"
         summary = self.write_summary()
+        csv_to_gpx(self.path)
         return f"Trip saved: {summary['distance_km']} km in {summary['duration_min']} min"
 
     def sibling(self, ending):

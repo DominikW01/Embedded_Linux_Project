@@ -5,10 +5,10 @@ Main idea: Collect bike ride data without having to do anything (not even a butt
 
 # Roadmap / ToDo-List
 
-- [ ] Solder shit together
-- [ ] Test on bike
-- [ ] Record data and video
-- [ ] Show GPS data on map
+- [x] Solder shit together
+- [x] Test on bike
+- [x] Record data
+- [x] Show GPS data on map
 
 - [ ] Make presentation
 - [ ] Write report

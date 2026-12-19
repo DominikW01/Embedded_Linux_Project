@@ -5,13 +5,13 @@ Main idea: Collect bike ride data without having to do anything (not even a butt
 
 # Roadmap / ToDo-List
 
-- [x] Solder shit together
+- [x] Solder hardware together
 - [x] Test on bike
 - [x] Record data
 - [x] Show GPS data on map
 
-- [ ] Make presentation
-- [ ] Write report
+- [x] Make presentation
+- [x] Write report
 
 - [ ] Optional: Add Strava interface
 
@@ -32,20 +32,6 @@ sudo systemctl daemon-reload
 sudo systemctl enable bike.service
 sudo systemctl start bike.service
 ```
-
-# Setup
-Raspberry OS: user: raspberry, passwort: 1234
-
-Wifi: iPhone Dominik, Passwort: 987654321
-
-ip address of raspberry: 172.20.10.11
-
-### Raspberry Pi account:
-email: dom.wer@web.de
-
-passwort: passwortForRaspberry
-
-remote access: [https://connect.raspberrypi.com/devices]
 
 # Resources
 ### LC86L GNSS Module

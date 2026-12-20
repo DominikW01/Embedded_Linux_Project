@@ -4,7 +4,7 @@ import time
 
 from imu import read_imu
 
-RIDING_THRESHOLD = 0.5
+RIDING_THRESHOLD = 1.0
 
 
 def measure_shake(seconds=1.0):
